@@ -1,0 +1,6 @@
+name: local-vault
+version: 0.1.0
+description: Sanitized local vault helpers for daily notes and artifact-linked todos.
+provides_tools:
+  - local_vault_daily_note_log
+  - local_vault_daily_todo
