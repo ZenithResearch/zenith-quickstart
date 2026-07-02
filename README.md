@@ -1,5 +1,10 @@
 # Zenith Quickstart
 
+> [!IMPORTANT]
+> ## Under construction
+>
+> This quickstart is public for early orientation, but the setup flow and documentation are still being actively hardened.
+
 This is a project-neutral and person-neutral quickstart for setting up a Zenith Quickstart local Hermes operator environment.
 
 Top-level files:
