@@ -1,0 +1,22 @@
+name: Installer smoke
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  installer-smoke:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check shell syntax
+        run: bash -n scripts/install-zenith-quickstart.sh tests/install-zenith-quickstart-smoke.sh
+      - name: Run installer smoke tests
+        run: bash tests/install-zenith-quickstart-smoke.sh

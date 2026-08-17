@@ -34,6 +34,36 @@ hermes
 
 Paste `hermes-init.md` into Hermes.
 
+### Installer destinations and repeat runs
+
+The installer uses these destinations by default:
+
+- Vault: `$HOME/Zenith Quickstart Vault`
+- Hermes skills and plugins: a nonempty `$HERMES_HOME`, or `$HOME/.hermes` when
+  `HERMES_HOME` is unset or empty
+
+For an isolated or nonstandard installation, set absolute destination paths:
+
+```bash
+ZENITH_QUICKSTART_VAULT_DIR="/absolute/path/to/Zenith Vault" \
+ZENITH_QUICKSTART_HERMES_DIR="/absolute/path/to/.hermes" \
+./scripts/install-zenith-quickstart.sh
+```
+
+The destinations must be nonempty, must not be `/`, must not contain control
+characters, must not overlap lexically or after filesystem resolution
+(including case and Unicode-normalization aliases), and must not traverse
+symbolic links. The installer adds missing vault and skill files without
+replacing files already present. It manages only the bundled
+`plugins/local-vault` directory: that plugin is staged and validated before it
+replaces an earlier copy, and the earlier copy is restored if activation fails.
+
+The `hermes` executable is resolved through `PATH`. If Hermes is missing or the
+plugin cannot be enabled, the installer exits with an actionable error and can
+be rerun after the problem is fixed. Plugin activation receives the selected
+Hermes directory as `HERMES_HOME`; an explicit
+`ZENITH_QUICKSTART_HERMES_DIR` takes precedence over an ambient `HERMES_HOME`.
+
 ## Required Hermes preset
 
 Enable: terminal, file, skills, web/search, clarify, and memory/todo/session_search if available.
